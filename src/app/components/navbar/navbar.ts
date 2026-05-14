@@ -26,11 +26,15 @@ export class NavbarComponent {
   }
 
   toggleMenu() {
-    this.menuOpen.update(v => !v);
+    this.menuOpen.update(v => {
+      document.body.style.overflow = !v ? 'hidden' : '';
+      return !v;
+    });
   }
 
   closeMenu() {
     this.menuOpen.set(false);
+    document.body.style.overflow = '';
   }
 
   toggleTheme() {
