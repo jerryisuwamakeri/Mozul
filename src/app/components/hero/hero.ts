@@ -1,9 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LucideAngularModule, ArrowRight, ChevronDown } from 'lucide-angular';
 
 @Component({
   selector: 'app-hero',
-  imports: [LucideAngularModule],
+  imports: [LucideAngularModule, RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
