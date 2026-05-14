@@ -1,0 +1,81 @@
+<app-navbar></app-navbar>
+<main class="page-main">
+  <div class="blog-hero">
+    <div class="container">
+      <div class="blog-hero-inner">
+        <div>
+          <span class="section-label">Insights & Ideas</span>
+          <h1 class="blog-hero-title">The <span>Mozul</span> Blog</h1>
+          <p class="blog-hero-sub">Strategy. Branding. Growth. Insights for ambitious Nigerian businesses and executives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="blog-section">
+    <div class="container">
+      @if (posts().length === 0) {
+        <div class="empty-state">
+          <p>No posts published yet — check back soon.</p>
+        </div>
+      } @else {
+        <!-- Featured post (first one, full-width) -->
+        <a class="featured-card" [routerLink]="['/blog', posts()[0].slug]">
+          <div class="fc-cover" [class.fc-no-img]="!posts()[0].coverImage">
+            @if (posts()[0].coverImage) {
+              <img [src]="posts()[0].coverImage" [alt]="posts()[0].title" />
+            } @else {
+              <div class="fc-placeholder">
+                <span>M</span>
+              </div>
+            }
+            <div class="fc-overlay"></div>
+          </div>
+          <div class="fc-body">
+            <div class="fc-meta">
+              <span class="fc-eyebrow">Featured</span>
+              <span class="fc-date">{{ posts()[0].createdAt | date:'MMMM d, yyyy' }}</span>
+            </div>
+            <h2 class="fc-title">{{ posts()[0].title }}</h2>
+            <p class="fc-excerpt">{{ posts()[0].excerpt }}</p>
+            <div class="fc-tags">
+              @for (tag of posts()[0].tags.slice(0,3); track tag) {
+                <span class="blog-tag">{{ tag }}</span>
+              }
+            </div>
+            <span class="fc-read">Read Article →</span>
+          </div>
+        </a>
+
+        <!-- Remaining posts grid -->
+        @if (posts().length > 1) {
+          <div class="posts-grid">
+            @for (post of posts().slice(1); track post.id) {
+              <a class="post-card" [routerLink]="['/blog', post.slug]">
+                <div class="pc-cover" [class.pc-no-img]="!post.coverImage">
+                  @if (post.coverImage) {
+                    <img [src]="post.coverImage" [alt]="post.title" />
+                  } @else {
+                    <div class="pc-placeholder"><span>M</span></div>
+                  }
+                </div>
+                <div class="pc-body">
+                  <div class="pc-meta">
+                    <span class="pc-date">{{ post.createdAt | date:'MMM d, yyyy' }}</span>
+                    @for (tag of post.tags.slice(0,1); track tag) {
+                      <span class="blog-tag">{{ tag }}</span>
+                    }
+                  </div>
+                  <h3 class="pc-title">{{ post.title }}</h3>
+                  <p class="pc-excerpt">{{ post.excerpt }}</p>
+                  <span class="pc-read">Read →</span>
+                </div>
+              </a>
+            }
+          </div>
+        }
+      }
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

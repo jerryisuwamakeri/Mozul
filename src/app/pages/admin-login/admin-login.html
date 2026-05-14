@@ -1,0 +1,53 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="logo.png" alt="Mozul Africa" />
+    </div>
+
+    <div class="login-header">
+      <h1 class="login-title">Admin Access</h1>
+      <p class="login-sub">Enter your password to manage the Mozul Africa CMS.</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="submit()">
+      <div class="field-group">
+        <label>
+          <lucide-icon [img]="Lock" [size]="13" [strokeWidth]="2" color="var(--text-muted)"></lucide-icon>
+          Password
+        </label>
+        <div class="password-wrap">
+          <input
+            [type]="showPassword() ? 'text' : 'password'"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+            [class.error]="error()"
+          />
+          <button type="button" class="toggle-pw" (click)="showPassword.update(v => !v)">
+            @if (showPassword()) {
+              <lucide-icon [img]="EyeOff" [size]="16" [strokeWidth]="1.5"></lucide-icon>
+            } @else {
+              <lucide-icon [img]="Eye" [size]="16" [strokeWidth]="1.5"></lucide-icon>
+            }
+          </button>
+        </div>
+        @if (error()) {
+          <div class="error-msg">{{ error() }}</div>
+        }
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spinner"></span>
+          Signing in...
+        } @else {
+          Sign In
+          <lucide-icon [img]="ArrowRight" [size]="15" [strokeWidth]="2.5"></lucide-icon>
+        }
+      </button>
+    </form>
+
+    <a routerLink="/" class="back-home">← Back to website</a>
+  </div>
+</div>

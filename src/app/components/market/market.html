@@ -1,0 +1,40 @@
+<section class="market-section" id="about">
+  <div class="container">
+    <div class="market-header">
+      <div class="section-label">Market Opportunity</div>
+      <h2 class="section-title">Why Nigeria.<br><span>Why Now.</span></h2>
+      <p class="section-subtitle">
+        Nigeria presents one of the most compelling digital marketing growth opportunities
+        on the African continent — and Mozul Africa is positioned to capture it.
+      </p>
+    </div>
+
+    <div class="market-layout">
+      <div class="indicators-grid">
+        @for (ind of indicators; track ind.metric) {
+          <div class="indicator-card">
+            <div class="ind-value">{{ ind.value }}</div>
+            <div class="ind-metric">{{ ind.metric }}</div>
+            <div class="ind-note">{{ ind.note }}</div>
+          </div>
+        }
+      </div>
+
+      <div class="trends-panel">
+        <div class="trends-title">Key Market Trends Driving Demand</div>
+        <ul class="trends-list">
+          @for (trend of trends; track trend) {
+            <li>
+              <span class="trend-dot"></span>
+              {{ trend }}
+            </li>
+          }
+        </ul>
+        <div class="gap-box">
+          <div class="gap-label">The Gap Mozul Africa Fills</div>
+          <p>Most Nigerian SMEs face a choice between expensive international agencies or freelancers who lack strategic depth. Mozul Africa occupies the <strong>premium-but-accessible middle ground</strong> — strategy-driven, results-focused, and built entirely for the Nigerian context.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

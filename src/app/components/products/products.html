@@ -1,0 +1,39 @@
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="products-header">
+      <div class="section-label">Knowledge Products</div>
+      <h2 class="section-title">Learn. Implement. <span>Scale.</span></h2>
+      <p class="section-subtitle">
+        Nine digital products — courses, templates, and guides — available for immediate
+        purchase. High-margin, scalable knowledge built for Nigerian businesses and executives.
+      </p>
+    </div>
+
+    <div class="categories">
+      @for (cat of categories; track cat.type; let i = $index) {
+        <div class="category-block">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">
+              <lucide-icon [img]="categoryIcons[i]" [size]="22" [strokeWidth]="1.5" color="var(--gold)"></lucide-icon>
+            </div>
+            <div>
+              <div class="cat-type">{{ cat.type }}</div>
+              <div class="cat-margin">{{ cat.margin }}</div>
+            </div>
+          </div>
+          <div class="products-list">
+            @for (product of cat.items; track product.title) {
+              <div class="product-card">
+                <div class="product-info">
+                  <h4>{{ product.title }}</h4>
+                  <p>{{ product.desc }}</p>
+                </div>
+                <div class="product-price">{{ product.price }}</div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

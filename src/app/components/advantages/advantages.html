@@ -1,0 +1,27 @@
+<section class="advantages-section">
+  <div class="container">
+    <div class="adv-header">
+      <span class="section-label">Why Mozul Africa</span>
+      <h2 class="section-title">Advantages Built <span>to Last</span></h2>
+      <p class="section-subtitle">
+        Six durable competitive advantages that are difficult for competitors
+        to replicate quickly — defining our position in the Nigerian market.
+      </p>
+    </div>
+
+    <div class="advantages-grid">
+      @for (adv of advantages; track adv.num; let i = $index) {
+        <div class="adv-card">
+          <div class="adv-card-top">
+            <div class="adv-icon-wrap">
+              <lucide-icon [img]="advIcons[i]" [size]="18" [strokeWidth]="1.5" color="var(--gold)"></lucide-icon>
+            </div>
+            <span class="adv-num-bg">{{ adv.num }}</span>
+          </div>
+          <h3 class="adv-title">{{ adv.title }}</h3>
+          <p class="adv-desc">{{ adv.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

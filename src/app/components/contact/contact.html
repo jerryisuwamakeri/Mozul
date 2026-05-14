@@ -1,0 +1,121 @@
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <span class="section-label">Start a Conversation</span>
+        <h2 class="section-title">Ready to Build<br><span>Something Remarkable?</span></h2>
+        <p class="section-subtitle">
+          Every great brand started with a single conversation.
+          Let's begin yours. We offer a free 30-minute discovery call — no pitch, no pressure.
+        </p>
+
+        <div class="contact-details">
+          <a href="mailto:hello@mozulafrica.com" class="detail-item">
+            <div class="detail-icon">
+              <lucide-icon [img]="Mail" [size]="18" [strokeWidth]="1.5" color="var(--gold)"></lucide-icon>
+            </div>
+            <div>
+              <div class="detail-label">Email</div>
+              <div class="detail-value">hello&#64;mozulafrica.com</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/2348139294463" class="detail-item" target="_blank">
+            <div class="detail-icon">
+              <lucide-icon [img]="Phone" [size]="18" [strokeWidth]="1.5" color="var(--gold)"></lucide-icon>
+            </div>
+            <div>
+              <div class="detail-label">Phone / WhatsApp</div>
+              <div class="detail-value">+234 (0) 8139294463</div>
+            </div>
+          </a>
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <lucide-icon [img]="MapPin" [size]="18" [strokeWidth]="1.5" color="var(--gold)"></lucide-icon>
+            </div>
+            <div>
+              <div class="detail-label">Location</div>
+              <div class="detail-value">Abuja, FCT, Nigeria</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <div class="social-label">Follow &#64;mozulafrica</div>
+          <div class="socials">
+            <a href="https://instagram.com/mozulafrica" target="_blank" class="social-btn">
+              <lucide-icon [img]="Instagram" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              Instagram
+            </a>
+            <a href="https://linkedin.com/company/mozulafrica" target="_blank" class="social-btn">
+              <lucide-icon [img]="Linkedin" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              LinkedIn
+            </a>
+            <a href="https://facebook.com/mozulafrica" target="_blank" class="social-btn">
+              <lucide-icon [img]="Facebook" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              Facebook
+            </a>
+            <a href="https://x.com/mozulafrica" target="_blank" class="social-btn">
+              <lucide-icon [img]="Twitter" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              X
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        @if (!submitted()) {
+          <form class="contact-form" (ngSubmit)="onSubmit()" #f="ngForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" [(ngModel)]="form.name" name="name" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" [(ngModel)]="form.email" name="email" placeholder="your&#64;email.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone / WhatsApp</label>
+                <input type="tel" [(ngModel)]="form.phone" name="phone" placeholder="+234 ..." />
+              </div>
+              <div class="form-group">
+                <label>Service of Interest</label>
+                <select [(ngModel)]="form.service" name="service">
+                  <option value="">Select a service...</option>
+                  @for (s of services; track s) {
+                    <option [value]="s">{{ s }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea [(ngModel)]="form.message" name="message" rows="5" placeholder="Tell us about your brand and what you're looking to achieve..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary submit-btn">
+              Send Message
+              <lucide-icon [img]="ArrowRight" [size]="16" [strokeWidth]="2.5"></lucide-icon>
+            </button>
+            <p class="form-note">We will respond within 1 business day. Discovery calls are free.</p>
+          </form>
+        } @else {
+          <div class="success-state">
+            <div class="success-icon">
+              <lucide-icon [img]="CheckCircle" [size]="56" [strokeWidth]="1.5" color="var(--gold)"></lucide-icon>
+            </div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. We'll be in touch within 1 business day.</p>
+            <button class="btn-outline" (click)="reset()">Send Another Message</button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,370 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(201,160,60,0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Split grid ─────────────────────────────── */
+.hero-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 0.88fr;
+  gap: 56px;
+  align-items: center;
+  padding-top: 130px;
+  padding-bottom: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Left column ─────────────────────────────── */
+.hero-left { display: flex; flex-direction: column; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(201,160,60,0.07);
+  border: 1px solid rgba(201,160,60,0.18);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  width: fit-content;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(201,160,60,0.5); }
+  50% { opacity: 0.5; box-shadow: 0 0 0 7px rgba(201,160,60,0); }
+}
+
+.hero-title {
+  font-size: clamp(3rem, 5.5vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text-primary);
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.025em;
+  animation: fadeInUp 0.7s 0.12s ease both;
+}
+
+.rotating-word {
+  color: var(--gold);
+  display: inline-block;
+  animation: wordSwap 0.35s ease both;
+}
+
+@keyframes wordSwap {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.82;
+  max-width: 500px;
+  margin-top: 28px;
+  animation: fadeInUp 0.7s 0.24s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 44px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.7s 0.36s ease both;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  animation: fadeInUp 0.7s 0.48s ease both;
+}
+
+.hstat {
+  display: flex;
+  flex-direction: column;
+
+  strong {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.03em;
+  }
+
+  span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+.hstat-div {
+  width: 1px;
+  height: 44px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ── Right column — brand panel ─────────────── */
+.hero-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 1s 0.3s ease both;
+}
+
+.brand-panel {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--dark-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Decorative concentric rings in top-right corner */
+.bp-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(201,160,60,0.12);
+}
+.bp-ring-1 {
+  width: 260px;
+  height: 260px;
+  top: -100px;
+  right: -80px;
+}
+.bp-ring-2 {
+  width: 380px;
+  height: 380px;
+  top: -160px;
+  right: -140px;
+  border-color: rgba(201,160,60,0.06);
+}
+
+.bp-inner {
+  position: relative;
+  z-index: 1;
+  padding: 44px 44px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.bp-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: #000;
+  padding: 5px 11px;
+  margin-bottom: 32px;
+}
+
+.bp-logo {
+  height: 48px;
+  width: auto;
+  margin-bottom: 14px;
+  filter: invert(1);
+  transition: filter 0.3s;
+}
+
+/* Pin brand panel to always-dark so the inverted white logo stays visible */
+[data-theme='light'] .brand-panel {
+  --text-primary:   #FFFFFF;
+  --text-secondary: #9AA3B8;
+  --text-muted:     #606878;
+  --border:         #1E2433;
+  --gold:           #C9A03C;
+  background: #0F1218 !important;
+  border-color: #1E2433 !important;
+}
+
+[data-theme='light'] .bp-logo {
+  filter: invert(1);
+}
+
+[data-theme='light'] .bp-tagline {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.bp-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+.bp-metrics {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.bp-m {
+  flex: 1;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.bp-m-div {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.bp-m-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.bp-m-lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp-services {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  span {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    transition: color 0.25s, border-color 0.25s;
+
+    &:hover {
+      color: var(--gold);
+      border-color: rgba(201,160,60,0.3);
+    }
+  }
+}
+
+/* ── Gold ticker strip ──────────────────────── */
+.ticker-wrap {
+  background: var(--gold);
+  overflow: hidden;
+  padding: 13px 0;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.ticker-item {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #000;
+  white-space: nowrap;
+  padding: 0 20px;
+}
+
+.ticker-sep {
+  font-size: 0.55rem;
+  color: rgba(0,0,0,0.35);
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding-top: 110px;
+    padding-bottom: 60px;
+    gap: 56px;
+  }
+
+  .hero-right {
+    justify-content: flex-start;
+  }
+
+  .brand-panel { max-width: 480px; }
+}
+
+@media (max-width: 640px) {
+  .hero-title { font-size: clamp(2.6rem, 10vw, 3.6rem); }
+  .hero-stats { gap: 20px; }
+  .hstat-div { display: none; }
+  .brand-panel { display: none; }
+}

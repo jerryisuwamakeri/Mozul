@@ -1,0 +1,108 @@
+<app-navbar></app-navbar>
+<main class="post-main" (contextmenu)="onRightClick($event)">
+  @if (post()) {
+    <!-- Post hero -->
+    <div class="post-hero">
+      <div class="container">
+        <a routerLink="/blog" class="back-link">
+          <span>←</span> Back to Blog
+        </a>
+        <div class="post-meta-row">
+          <span class="post-date">{{ post()!.createdAt | date:'MMMM d, yyyy' }}</span>
+          @for (tag of post()!.tags; track tag) {
+            <span class="blog-tag">{{ tag }}</span>
+          }
+        </div>
+        <h1 class="post-title">{{ post()!.title }}</h1>
+        <p class="post-excerpt-hero">{{ post()!.excerpt }}</p>
+        <div class="post-byline">By <strong>{{ post()!.author }}</strong></div>
+      </div>
+    </div>
+
+    <!-- Cover image -->
+    @if (post()!.coverImage) {
+      <div class="post-cover-wrap">
+        <div class="container">
+          <img [src]="post()!.coverImage" [alt]="post()!.title" class="post-cover-img" />
+        </div>
+      </div>
+    }
+
+    <!-- Body -->
+    <div class="post-layout">
+      <div class="container">
+        <div class="post-grid">
+
+          <!-- Share sidebar (sticky) -->
+          <aside class="share-sidebar">
+            <div class="share-label">Share</div>
+            <div class="share-buttons">
+              <button class="share-btn share-twitter" (click)="shareTwitter()" title="Share on X (Twitter)">
+                <lucide-icon [img]="Twitter" [size]="17" [strokeWidth]="1.5"></lucide-icon>
+              </button>
+              <button class="share-btn share-linkedin" (click)="shareLinkedIn()" title="Share on LinkedIn">
+                <lucide-icon [img]="Linkedin" [size]="17" [strokeWidth]="1.5"></lucide-icon>
+              </button>
+              <button class="share-btn share-facebook" (click)="shareFacebook()" title="Share on Facebook">
+                <lucide-icon [img]="Facebook" [size]="17" [strokeWidth]="1.5"></lucide-icon>
+              </button>
+              <button class="share-btn share-whatsapp" (click)="shareWhatsApp()" title="Share on WhatsApp">
+                <lucide-icon [img]="MessageCircle" [size]="17" [strokeWidth]="1.5"></lucide-icon>
+              </button>
+              <button class="share-btn share-copy" (click)="copyLink()" [title]="copied() ? 'Copied!' : 'Copy link'">
+                <lucide-icon [img]="Link2" [size]="17" [strokeWidth]="1.5"></lucide-icon>
+              </button>
+            </div>
+            @if (copied()) {
+              <div class="copy-toast">Copied!</div>
+            }
+          </aside>
+
+          <!-- Article content -->
+          <article class="post-content" [innerHTML]="safeContent()"></article>
+
+        </div>
+
+        <!-- Bottom share bar -->
+        <div class="share-bar">
+          <span class="share-bar-label">Found this useful? Share it.</span>
+          <div class="share-bar-buttons">
+            <button class="share-bar-btn" (click)="shareTwitter()">
+              <lucide-icon [img]="Twitter" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              X
+            </button>
+            <button class="share-bar-btn" (click)="shareLinkedIn()">
+              <lucide-icon [img]="Linkedin" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              LinkedIn
+            </button>
+            <button class="share-bar-btn" (click)="shareFacebook()">
+              <lucide-icon [img]="Facebook" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              Facebook
+            </button>
+            <button class="share-bar-btn" (click)="shareWhatsApp()">
+              <lucide-icon [img]="MessageCircle" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              WhatsApp
+            </button>
+            <button class="share-bar-btn" (click)="copyLink()">
+              <lucide-icon [img]="Link2" [size]="15" [strokeWidth]="1.5"></lucide-icon>
+              {{ copied() ? 'Copied!' : 'Copy Link' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="back-to-blog">
+          <a routerLink="/blog" class="btn-outline">← Back to Blog</a>
+        </div>
+      </div>
+    </div>
+
+  } @else {
+    <div class="not-found">
+      <div class="container">
+        <h2>Post not found.</h2>
+        <a routerLink="/blog" class="btn-outline">← Back to Blog</a>
+      </div>
+    </div>
+  }
+</main>
+<app-footer></app-footer>

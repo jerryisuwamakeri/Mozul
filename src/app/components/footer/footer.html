@@ -1,0 +1,88 @@
+<footer class="footer">
+  <div class="footer-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2>"Every great brand started<br>with a single conversation."</h2>
+          <p>Let's begin yours.</p>
+        </div>
+        <a class="btn-primary cta-dark" routerLink="/contact">
+          Start a Project
+          <lucide-icon [img]="ArrowRight" [size]="16" [strokeWidth]="2.5"></lucide-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Mozul Africa" class="footer-logo" />
+          <p class="brand-tagline">Created to Create</p>
+          <p class="brand-desc">A creative digital marketing agency helping brands grow, connect, and thrive in the digital space.</p>
+          <p class="brand-location">
+            <lucide-icon [img]="MapPin" [size]="13" [strokeWidth]="1.5" color="var(--text-muted)"></lucide-icon>
+            Abuja, FCT, Nigeria
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a routerLink="/services">Digital Marketing Strategy</a></li>
+            <li><a routerLink="/services">Social Media Management</a></li>
+            <li><a routerLink="/services">Paid Advertising</a></li>
+            <li><a routerLink="/services">Content Creation</a></li>
+            <li><a routerLink="/services">Brand Identity & Design</a></li>
+            <li><a routerLink="/services">Email Marketing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a routerLink="/legacy-branding">Legacy Branding Programme</a></li>
+            <li><a routerLink="/products">Knowledge Products</a></li>
+            <li><a routerLink="/blog">Blog</a></li>
+            <li><a routerLink="/pricing">Revenue Model</a></li>
+            <li><a routerLink="/about">About Us</a></li>
+            <li><a routerLink="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul class="contact-list">
+            <li><a href="mailto:hello@mozulafrica.com">hello&#64;mozulafrica.com</a></li>
+            <li><a href="tel:+2348139294463">+234 (0) 8139294463</a></li>
+          </ul>
+          <div class="footer-socials">
+            <a href="https://instagram.com/mozulafrica" target="_blank" class="fsoc" title="Instagram">
+              <lucide-icon [img]="Instagram" [size]="16" [strokeWidth]="1.5"></lucide-icon>
+            </a>
+            <a href="https://linkedin.com/company/mozulafrica" target="_blank" class="fsoc" title="LinkedIn">
+              <lucide-icon [img]="Linkedin" [size]="16" [strokeWidth]="1.5"></lucide-icon>
+            </a>
+            <a href="https://facebook.com/mozulafrica" target="_blank" class="fsoc" title="Facebook">
+              <lucide-icon [img]="Facebook" [size]="16" [strokeWidth]="1.5"></lucide-icon>
+            </a>
+            <a href="https://x.com/mozulafrica" target="_blank" class="fsoc" title="X (Twitter)">
+              <lucide-icon [img]="Twitter" [size]="16" [strokeWidth]="1.5"></lucide-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; {{ year }} Mozul Africa &middot; All Rights Reserved &middot; Confidential
+        </div>
+        <button class="back-top" (click)="scrollTop()">
+          Back to Top
+          <lucide-icon [img]="ArrowUp" [size]="14" [strokeWidth]="2"></lucide-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-row">
+      @for (stat of stats; track stat.label; let i = $index) {
+        <div class="stat-block" [class.featured]="stat.featured">
+          <div class="sb-num">{{ stat.value }}</div>
+          <div class="sb-label">{{ stat.label }}</div>
+          <div class="sb-note">{{ stat.note }}</div>
+        </div>
+        @if (i < stats.length - 1) {
+          <div class="stats-vline"></div>
+        }
+      }
+    </div>
+  </div>
+</section>

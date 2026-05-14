@@ -1,0 +1,60 @@
+<section class="legacy-section" id="legacy">
+  <div class="container">
+    <div class="legacy-inner">
+      <div class="legacy-left">
+        <span class="section-label">Flagship Service</span>
+        <h2 class="section-title">Legacy Branding<br>for <span>CEOs & Senior</span><br>Executives</h2>
+        <div class="gold-line"></div>
+        <p class="legacy-intro">
+          Nigeria's most accomplished executives retire with enormous knowledge,
+          credibility, and network — but nothing to show for it digitally.
+          <strong>Influential in boardrooms. Invisible online.</strong>
+        </p>
+        <p class="section-subtitle">
+          Our Legacy Branding Programme is a structured, high-touch engagement
+          for C-suite leaders within 5 years of retirement — equipping them with
+          the strategy, platform, and content to remain influential long after
+          they leave the corner office.
+        </p>
+        <div class="legacy-for">
+          <div class="for-label">This programme is for:</div>
+          <ul>
+            <li>Outgoing or retired Chief Executive Officers</li>
+            <li>Managing Directors transitioning to advisory roles</li>
+            <li>Senior civil servants entering private life</li>
+            <li>C-suite professionals planning board roles</li>
+            <li>Professionals launching consulting careers</li>
+          </ul>
+        </div>
+        <div class="legacy-cta">
+          <button class="btn-primary" (click)="scrollTo('contact')">
+            Enquire About the Programme
+            <lucide-icon [img]="ArrowRight" [size]="16" [strokeWidth]="2.5"></lucide-icon>
+          </button>
+          <div class="cta-note">Enquiries by appointment only · 6–12 month engagement</div>
+        </div>
+      </div>
+
+      <div class="legacy-right">
+        <div class="deliverables-label">Programme Deliverables</div>
+        <div class="deliverables-list">
+          @for (item of deliverables; track item.title) {
+            <div class="deliverable-item">
+              <div class="deliv-icon">
+                <lucide-icon [img]="CheckCircle2" [size]="16" [strokeWidth]="1.5" color="var(--gold)"></lucide-icon>
+              </div>
+              <div class="deliv-content">
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="price-note">
+          <div class="price-range">₦2M – ₦5M</div>
+          <div class="price-desc">Premium 6–12 month engagement. Pricing on consultation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

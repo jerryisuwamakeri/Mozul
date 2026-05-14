@@ -1,0 +1,99 @@
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+
+  <div class="container hero-grid">
+    <!-- Left column -->
+    <div class="hero-left">
+      <h1 class="hero-title">
+        We Build Brands<br>
+        That Drive<br>
+        <span class="rotating-word">{{ currentWord() }}</span>
+      </h1>
+
+      <p class="hero-sub">
+        Mozul Africa helps ambitious businesses — from startups to C-suite
+        executives — build powerful digital identities that attract the right
+        audience and deliver measurable, long-term results.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" (click)="scrollTo('contact')">
+          Start a Project
+          <lucide-icon [img]="ArrowRight" [size]="15" [strokeWidth]="2.5"></lucide-icon>
+        </button>
+        <button class="btn-outline" (click)="scrollTo('services')">
+          Explore Services
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat">
+          <strong>10+</strong>
+          <span>Brands Served</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <strong>3×</strong>
+          <span>Avg. Engagement</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <strong>9</strong>
+          <span>Digital Products</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column — brand panel -->
+    <div class="hero-right">
+      <div class="brand-panel">
+        <div class="bp-ring bp-ring-1"></div>
+        <div class="bp-ring bp-ring-2"></div>
+
+        <div class="bp-inner">
+          <span class="bp-badge">Flagship Agency</span>
+          <img src="logo.png" alt="Mozul Africa" class="bp-logo" />
+          <p class="bp-tagline">"Created to Create"</p>
+
+          <div class="bp-metrics">
+            <div class="bp-m">
+              <div class="bp-m-val">₦18M+</div>
+              <div class="bp-m-lbl">Year 1 Target</div>
+            </div>
+            <div class="bp-m-div"></div>
+            <div class="bp-m">
+              <div class="bp-m-val">40M+</div>
+              <div class="bp-m-lbl">SME Market</div>
+            </div>
+            <div class="bp-m-div"></div>
+            <div class="bp-m">
+              <div class="bp-m-val">$1.1Bn</div>
+              <div class="bp-m-lbl">NG Ad Spend</div>
+            </div>
+          </div>
+
+          <div class="bp-services">
+            <span>Strategy</span>
+            <span>Brand</span>
+            <span>Content</span>
+            <span>Growth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gold ticker strip -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      @for (item of tickerItems; track item) {
+        <span class="ticker-item">{{ item }}</span>
+        <span class="ticker-sep">✦</span>
+      }
+      @for (item of tickerItems; track item + '_dup') {
+        <span class="ticker-item">{{ item }}</span>
+        <span class="ticker-sep">✦</span>
+      }
+    </div>
+  </div>
+</section>

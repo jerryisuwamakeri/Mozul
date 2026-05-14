@@ -1,0 +1,125 @@
+.market-section {
+  padding: 112px 0;
+  background: var(--dark);
+}
+
+.market-header {
+  margin-bottom: 72px;
+  max-width: 600px;
+}
+
+.market-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.indicators-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.indicator-card {
+  background: var(--dark-card);
+  padding: 28px 24px;
+  transition: background 0.25s;
+
+  &:hover { background: var(--dark-card2); }
+}
+
+.ind-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ind-metric {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 8px;
+}
+
+.ind-note {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.trends-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.trends-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: -16px;
+}
+
+.trends-list {
+  display: flex;
+  flex-direction: column;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+
+    &:first-child { border-top: 1px solid var(--border); }
+  }
+}
+
+.trend-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.gap-box {
+  background: rgba(201, 160, 60, 0.04);
+  border: 1px solid rgba(201, 160, 60, 0.15);
+  border-left: 2px solid var(--gold);
+  padding: 24px;
+
+  .gap-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+
+    strong { color: var(--text-primary); font-weight: 600; }
+  }
+}
+
+@media (max-width: 1024px) {
+  .market-layout { grid-template-columns: 1fr; gap: 52px; }
+}

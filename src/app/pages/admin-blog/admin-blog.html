@@ -1,0 +1,177 @@
+<app-navbar></app-navbar>
+<main class="page-main admin-main">
+  <div class="admin-header">
+    <div class="container">
+      <div class="admin-header-inner">
+        <div>
+          <span class="section-label">CMS</span>
+          <h1 class="admin-title">Blog Admin</h1>
+        </div>
+        <div class="header-actions">
+          @if (view() === 'list') {
+            <button class="btn-new" (click)="newPost()">+ New Post</button>
+          }
+          <button class="btn-logout" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <div class="container">
+
+      <!-- LIST VIEW -->
+      @if (view() === 'list') {
+        @if (posts().length === 0) {
+          <div class="empty-admin">
+            <p>No posts yet. Create your first post.</p>
+          </div>
+        } @else {
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Post Title</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (post of posts(); track post.id) {
+                  <tr>
+                    <td class="post-title-cell">{{ post.title }}</td>
+                    <td class="post-date-cell">{{ post.createdAt | date:'MMM d, yyyy' }}</td>
+                    <td>
+                      @if (post.published) {
+                        <span class="status-published">Published</span>
+                      } @else {
+                        <span class="status-draft">Draft</span>
+                      }
+                    </td>
+                    <td class="actions-cell">
+                      <button class="btn-action btn-edit" (click)="editPost(post)">Edit</button>
+                      @if (post.published) {
+                        <a class="btn-action btn-view" [routerLink]="['/blog', post.slug]" target="_blank">View</a>
+                      }
+                      <button class="btn-action btn-delete" (click)="deletePost(post.id)">Delete</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+
+      <!-- EDITOR VIEW -->
+      @if (view() === 'editor') {
+        <div class="admin-editor">
+          <h2 class="editor-heading">{{ editingId() ? 'Edit Post' : 'New Post' }}</h2>
+
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label>Title <span class="required">*</span></label>
+              <input
+                type="text"
+                class="form-input"
+                [value]="form().title"
+                (input)="updateForm('title', $any($event.target).value)"
+                (blur)="autoSlug()"
+                placeholder="Post title..."
+              />
+            </div>
+
+            <div class="form-group form-full">
+              <label>Slug</label>
+              <input
+                type="text"
+                class="form-input"
+                [value]="form().slug"
+                (input)="updateForm('slug', $any($event.target).value)"
+                placeholder="auto-generated-from-title"
+              />
+              <small class="form-hint">Auto-generated from title. Edit manually if needed.</small>
+            </div>
+
+            <div class="form-group form-full">
+              <label>Excerpt</label>
+              <textarea
+                class="form-input"
+                rows="2"
+                [value]="form().excerpt"
+                (input)="updateForm('excerpt', $any($event.target).value)"
+                placeholder="Short summary shown on blog listing..."
+              ></textarea>
+            </div>
+
+            <div class="form-group form-full">
+              <label>Content <span class="required">*</span></label>
+              <textarea
+                class="form-input content-area"
+                rows="15"
+                [value]="form().content"
+                (input)="updateForm('content', $any($event.target).value)"
+                placeholder="Write HTML content here..."
+              ></textarea>
+              <small class="form-hint">Write content as HTML. Use &lt;h2&gt;, &lt;p&gt;, &lt;strong&gt;, &lt;ul&gt;, etc.</small>
+            </div>
+
+            <div class="form-group">
+              <label>Author</label>
+              <input
+                type="text"
+                class="form-input"
+                [value]="form().author"
+                (input)="updateForm('author', $any($event.target).value)"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Cover Image URL</label>
+              <input
+                type="text"
+                class="form-input"
+                [value]="form().coverImage"
+                (input)="updateForm('coverImage', $any($event.target).value)"
+                placeholder="https://..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Tags <span class="hint-label">(comma-separated)</span></label>
+              <input
+                type="text"
+                class="form-input"
+                [value]="form().tags"
+                (input)="updateForm('tags', $any($event.target).value)"
+                placeholder="Strategy, Nigeria, SME"
+              />
+            </div>
+
+            <div class="form-group form-publish">
+              <label class="checkbox-label">
+                <input
+                  type="checkbox"
+                  [checked]="form().published"
+                  (change)="updateForm('published', $any($event.target).checked)"
+                />
+                <span>Published</span>
+              </label>
+              <small class="form-hint">Unpublished posts are saved as drafts and not visible on the blog.</small>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button class="btn-save" (click)="savePost()">
+              {{ editingId() ? 'Save Changes' : 'Create Post' }}
+            </button>
+            <button class="btn-cancel" (click)="cancelEditor()">Cancel</button>
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+</main>
+<app-footer></app-footer>

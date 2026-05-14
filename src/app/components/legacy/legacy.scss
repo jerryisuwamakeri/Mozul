@@ -1,0 +1,154 @@
+.legacy-section {
+  padding: 112px 0;
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.legacy-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.legacy-left {
+  position: sticky;
+  top: 100px;
+}
+
+.legacy-intro {
+  font-size: 1.08rem;
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-bottom: 20px;
+
+  strong { color: var(--gold); font-style: normal; }
+}
+
+.legacy-for {
+  margin-top: 36px;
+  margin-bottom: 44px;
+
+  .for-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  ul li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    &::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.legacy-cta {
+  margin-top: 36px;
+}
+
+.cta-note {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+  letter-spacing: 0.02em;
+}
+
+.legacy-right {
+  background: var(--dark-card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+}
+
+.deliverables-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 28px 36px 0;
+}
+
+.deliverables-list {
+  padding: 12px 0;
+}
+
+.deliverable-item {
+  display: flex;
+  gap: 18px;
+  padding: 20px 36px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.25s;
+  align-items: flex-start;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba(201, 160, 60, 0.03); }
+}
+
+.deliv-icon {
+  padding-top: 2px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.deliv-content {
+  h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+}
+
+.price-note {
+  padding: 28px 36px;
+  background: rgba(201, 160, 60, 0.05);
+  border-top: 1px solid rgba(201, 160, 60, 0.18);
+}
+
+.price-range {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -0.02em;
+}
+
+.price-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .legacy-inner { grid-template-columns: 1fr; gap: 52px; }
+  .legacy-left { position: static; }
+}
+
+@media (max-width: 640px) {
+  .deliverable-item { padding: 18px 24px; }
+  .deliverables-label { padding: 24px 24px 0; }
+  .price-note { padding: 24px; }
+}

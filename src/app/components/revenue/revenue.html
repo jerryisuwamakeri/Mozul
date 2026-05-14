@@ -1,0 +1,82 @@
+<section class="revenue-section">
+  <div class="container">
+
+    <!-- Intro Block -->
+    <div class="revenue-intro">
+      <h2 class="revenue-title">Revenue Model &amp; Financial Projections</h2>
+      <p class="revenue-subtitle">
+        Mozul Africa operates a dual revenue model: recurring service retainers that provide predictable monthly income,
+        combined with scalable digital products — courses, templates, and guides — that generate high-margin passive revenue.
+        This structure ensures financial resilience while enabling exponential growth.
+      </p>
+    </div>
+
+    <!-- Service Pricing Table -->
+    <div class="table-block">
+      <h3 class="table-heading">Service Line Pricing</h3>
+      <div class="table-wrapper">
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Service Line</th>
+              <th>Engagement Model</th>
+              <th>Indicative Range</th>
+              <th>Recurring?</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (service of services; track service.name) {
+              <tr [class.legacy-row]="service.name.includes('Legacy')">
+                <td class="service-name">{{ service.name }}</td>
+                <td>{{ service.model }}</td>
+                <td class="price-range">{{ service.range }}</td>
+                <td>
+                  @if (service.recurring === 'Yes' || service.recurring === 'Yes (monthly)') {
+                    <span class="badge badge-yes">{{ service.recurring }}</span>
+                  } @else if (service.recurring === 'Optional') {
+                    <span class="badge badge-optional">{{ service.recurring }}</span>
+                  } @else {
+                    <span class="badge badge-no">{{ service.recurring }}</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Product Revenue Table -->
+    <div class="table-block">
+      <h3 class="table-heading">Digital Product Revenue</h3>
+      <p class="table-sub">High-margin knowledge products sold direct-to-consumer with no fulfilment cost.</p>
+      <div class="table-wrapper">
+        <table class="pricing-table products-table">
+          <thead>
+            <tr>
+              <th>Product Category</th>
+              <th>Price Range</th>
+              <th>Avg. Margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products; track product.category) {
+              <tr>
+                <td class="service-name">{{ product.category }}</td>
+                <td class="price-range">{{ product.range }}</td>
+                <td><span class="margin-badge">{{ product.margin }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="revenue-cta">
+      <p>Ready to invest in your brand's growth?</p>
+      <a routerLink="/contact" class="btn-primary-rev">Get a Custom Quote</a>
+    </div>
+
+  </div>
+</section>
